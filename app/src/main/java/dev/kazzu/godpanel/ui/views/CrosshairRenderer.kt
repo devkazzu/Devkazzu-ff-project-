@@ -44,7 +44,7 @@ object CrosshairRenderer {
             style = Paint.Style.STROKE
             strokeWidth = stroke + 2f * densityPx
             strokeCap = Paint.Cap.BUTT
-            color = outlineColor
+            this.color = outlineColor
         }
 
         val drawArms = config.style == CrosshairConfig.Style.CROSS ||
