@@ -1,0 +1,120 @@
+name: Build APK
+
+on:
+  push:
+    branches:
+      - main
+      - 'arena/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Lint, test & package
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Restore optional release keystore
+        env:
+          DEVKAZZU_KEYSTORE_B64: ${{ secrets.DEVKAZZU_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$DEVKAZZU_KEYSTORE_B64" ]; then
+            printf '%s' "$DEVKAZZU_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/devkazzu.keystore"
+            echo "DEVKAZZU_KEYSTORE=$RUNNER_TEMP/devkazzu.keystore" >> "$GITHUB_ENV"
+            echo "DEVKAZZU_KEYSTORE_PASSWORD=${{ secrets.DEVKAZZU_KEYSTORE_PASSWORD }}" >> "$GITHUB_ENV"
+            echo "DEVKAZZU_KEY_ALIAS=${{ secrets.DEVKAZZU_KEY_ALIAS }}" >> "$GITHUB_ENV"
+            echo "DEVKAZZU_KEY_PASSWORD=${{ secrets.DEVKAZZU_KEY_PASSWORD }}" >> "$GITHUB_ENV"
+            echo "Release keystore restored from repository secrets."
+          else
+            echo "No keystore secrets configured - release APK will be unsigned."
+          fi
+
+      - name: Gradle build (lint + unit tests + APKs)
+        run: ./gradlew --no-daemon --stacktrace lintDebug testDebugUnitTest assembleDebug assembleRelease
+
+      - name: Summarize unit tests
+        if: always()
+        run: |
+          {
+            echo "## Unit test results"
+            shopt -s nullglob
+            xmls=(app/build/test-results/testDebugUnitTest/*.xml)
+            if [ ${#xmls[@]} -eq 0 ]; then
+              echo "No unit test XML results were produced."
+            else
+              echo "| Test class | Tests | Failures | Errors | Skipped | Time (s) |"
+              echo "|---|---|---|---|---|---|"
+              total=0; failed=0
+              for f in "${xmls[@]}"; do
+                read -r name tests fails errs skip time < <(python3 - "$f" <<'PY'
+          import sys, xml.etree.ElementTree as ET
+          r = ET.parse(sys.argv[1]).getroot()
+          print(r.get('name'), r.get('tests'), r.get('failures'), r.get('errors'), r.get('skipped'), r.get('time'))
+          PY
+          )
+                total=$((total + tests)); failed=$((failed + fails + errs))
+                echo "| $name | $tests | $fails | $errs | $skip | $time |"
+              done
+              echo ""
+              echo "**Total: $total tests, $failed failed.**"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Collect reports and APKs
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/DEVKAZZU-GOD-PANEL-debug.apk
+          if [ -f app/build/outputs/apk/release/app-release.apk ]; then
+            cp app/build/outputs/apk/release/app-release.apk dist/DEVKAZZU-GOD-PANEL-release.apk
+          elif [ -f app/build/outputs/apk/release/app-release-unsigned.apk ]; then
+            cp app/build/outputs/apk/release/app-release-unsigned.apk dist/DEVKAZZU-GOD-PANEL-release-unsigned.apk
+          else
+            echo "ERROR: no release APK produced" >&2; exit 1
+          fi
+          mkdir -p dist/reports
+          if [ -d app/build/reports ]; then cp -r app/build/reports/* dist/reports/ || true; fi
+          ls -la dist
+
+      - name: Upload APK artifact (downloadable from the Actions UI)
+        uses: actions/upload-artifact@v4
+        with:
+          name: devkazzu-god-panel-apk
+          path: dist/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish APKs to the artifacts branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          work=$(mktemp -d)
+          cp dist/*.apk "$work/"
+          cd "$work"
+          git init -q -b artifacts
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "APK artifacts for ${GITHUB_SHA}"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin artifacts
+          echo "Published to branch 'artifacts'."
