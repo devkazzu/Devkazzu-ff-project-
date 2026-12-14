@@ -27,7 +27,7 @@ class StatsTest {
         val s = RunningStats(capacity = 3)
         listOf(1.0, 2.0, 3.0, 4.0).forEach { s.add(it) }
         assertEquals(3, s.count)
-        assertEquals(9.0, s.average(), 1e-9) // 2+3+4
+        assertEquals(3.0, s.average(), 1e-9) // average of 2 + 3 + 4
     }
 
     @Test
@@ -54,7 +54,9 @@ class StatsTest {
         assertEquals(60, s.currentFps(16.666))
         assertEquals(60, s.averageFps())
         assertEquals(0, s.currentFps(0.0))
-        assertEquals(0, s.averageFps()) // empty
+
+        val empty = RunningStats()
+        assertEquals(0, empty.averageFps())
     }
 
     @Test

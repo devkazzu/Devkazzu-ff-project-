@@ -75,7 +75,8 @@ class DpiCalculatorTest {
 
     @Test
     fun `round sensitivity truncates to three decimals`() {
-        assertEquals(2.35, DpiCalculator.roundSensitivity(2.3549), 1e-9)
+        // Truncation keeps display values stable: 2.3549 → 2.354.
+        assertEquals(2.354, DpiCalculator.roundSensitivity(2.3549), 1e-9)
         assertTrue(abs(DpiCalculator.roundSensitivity(1.0009) - 1.0) < 1e-9)
     }
 
