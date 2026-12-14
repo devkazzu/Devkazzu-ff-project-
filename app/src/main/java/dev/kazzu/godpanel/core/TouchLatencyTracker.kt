@@ -21,7 +21,6 @@ class TouchLatencyTracker : Choreographer.FrameCallback {
     }
 
     private var pendingEventNanos = 0L
-    private var pendingEventAction = -1
     private var choreographer: Choreographer? = null
     private val samples = RunningStats(capacity = 120)
     private val listeners = linkedSetOf<Listener>()
@@ -38,7 +37,6 @@ class TouchLatencyTracker : Choreographer.FrameCallback {
         val action = event.actionMasked
         if (action != MotionEvent.ACTION_DOWN && action != MotionEvent.ACTION_UP) return
         pendingEventNanos = event.eventTime
-        pendingEventAction = action
         if (choreographer == null) {
             choreographer = Choreographer.getInstance()
         }
@@ -58,7 +56,6 @@ class TouchLatencyTracker : Choreographer.FrameCallback {
                 listeners.toList().forEach { it.onLatency(latencyMs, avg, stats.count) }
             }
             pendingEventNanos = 0L
-            pendingEventAction = -1
         }
     }
 

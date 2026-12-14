@@ -48,7 +48,6 @@ class AimTrainerEngine(
     private var nextTargetId = 0
     private var activeTarget: Target? = null
     private var sessionStartedAtMs: Long? = null
-    private var lastSpawnAtMs: Long = 0
 
     var hits = 0
         private set
@@ -69,7 +68,6 @@ class AimTrainerEngine(
     fun start(nowMs: Long) {
         require(!isRunning) { "session already running" }
         sessionStartedAtMs = nowMs
-        lastSpawnAtMs = nowMs
         hits = 0; misses = 0; score = 0; currentStreak = 0; bestStreak = 0
         reactionSamples.clear()
         activeTarget = null
@@ -84,7 +82,6 @@ class AimTrainerEngine(
         val cy = r + random.nextDouble() * (1.0 - 2 * r)
         nextTargetId += 1
         activeTarget = Target(nextTargetId, cx, cy, r, nowMs)
-        lastSpawnAtMs = nowMs
     }
 
     /**

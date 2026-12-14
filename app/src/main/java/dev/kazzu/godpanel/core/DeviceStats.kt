@@ -126,9 +126,9 @@ object DeviceStatsCollector {
         )
     }
 
-    fun collectRam(android: android.app.ActivityManager): RamInfo {
+    fun collectRam(manager: android.app.ActivityManager): RamInfo {
         val info = android.app.ActivityManager.MemoryInfo()
-        android.getMemoryInfo(info)
+        manager.getMemoryInfo(info)
         return RamInfo(totalBytes = info.totalMem, availableBytes = info.availMem)
     }
 
@@ -137,31 +137,31 @@ object DeviceStatsCollector {
             null,
             android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED)
         )
-        val level = intent?.getIntExtra(android.content.BatteryManager.EXTRA_LEVEL, -1) ?: -1
-        val scale = intent?.getIntExtra(android.content.BatteryManager.EXTRA_SCALE, 100) ?: 100
-        val tempTenths = intent?.getIntExtra(android.content.BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0
-        val voltage = intent?.getIntExtra(android.content.BatteryManager.EXTRA_VOLTAGE, 0) ?: 0
-        val status = intent?.getIntExtra(android.content.BatteryManager.EXTRA_STATUS, -1) ?: -1
-        val health = intent?.getIntExtra(android.content.BatteryManager.EXTRA_HEALTH, -1) ?: -1
-        val charging = status == android.content.BatteryManager.BATTERY_STATUS_CHARGING ||
-            status == android.content.BatteryManager.BATTERY_STATUS_FULL
+        val level = intent?.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1) ?: -1
+        val scale = intent?.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, 100) ?: 100
+        val tempTenths = intent?.getIntExtra(android.os.BatteryManager.EXTRA_TEMPERATURE, 0) ?: 0
+        val voltage = intent?.getIntExtra(android.os.BatteryManager.EXTRA_VOLTAGE, 0) ?: 0
+        val status = intent?.getIntExtra(android.os.BatteryManager.EXTRA_STATUS, -1) ?: -1
+        val health = intent?.getIntExtra(android.os.BatteryManager.EXTRA_HEALTH, -1) ?: -1
+        val charging = status == android.os.BatteryManager.BATTERY_STATUS_CHARGING ||
+            status == android.os.BatteryManager.BATTERY_STATUS_FULL
         return BatteryInfo(
             levelPercent = if (scale > 0) (level * 100) / scale else 0,
             temperatureC = tempTenths / 10.0,
             voltageMv = voltage,
             statusLabel = when (status) {
-                android.content.BatteryManager.BATTERY_STATUS_CHARGING -> "Charging"
-                android.content.BatteryManager.BATTERY_STATUS_DISCHARGING -> "Discharging"
-                android.content.BatteryManager.BATTERY_STATUS_FULL -> "Full"
-                android.content.BatteryManager.BATTERY_STATUS_NOT_CHARGING -> "Not charging"
+                android.os.BatteryManager.BATTERY_STATUS_CHARGING -> "Charging"
+                android.os.BatteryManager.BATTERY_STATUS_DISCHARGING -> "Discharging"
+                android.os.BatteryManager.BATTERY_STATUS_FULL -> "Full"
+                android.os.BatteryManager.BATTERY_STATUS_NOT_CHARGING -> "Not charging"
                 else -> "Unknown"
             },
             healthLabel = when (health) {
-                android.content.BatteryManager.BATTERY_HEALTH_GOOD -> "Good"
-                android.content.BatteryManager.BATTERY_HEALTH_OVERHEAT -> "Overheat"
-                android.content.BatteryManager.BATTERY_HEALTH_DEAD -> "Dead"
-                android.content.BatteryManager.BATTERY_HEALTH_OVER_VOLTAGE -> "Over voltage"
-                android.content.BatteryManager.BATTERY_HEALTH_COLD -> "Cold"
+                android.os.BatteryManager.BATTERY_HEALTH_GOOD -> "Good"
+                android.os.BatteryManager.BATTERY_HEALTH_OVERHEAT -> "Overheat"
+                android.os.BatteryManager.BATTERY_HEALTH_DEAD -> "Dead"
+                android.os.BatteryManager.BATTERY_HEALTH_OVER_VOLTAGE -> "Over voltage"
+                android.os.BatteryManager.BATTERY_HEALTH_COLD -> "Cold"
                 else -> "Unknown"
             },
             isCharging = charging

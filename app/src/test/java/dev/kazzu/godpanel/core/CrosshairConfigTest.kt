@@ -11,7 +11,7 @@ class CrosshairConfigTest {
         val c = CrosshairConfig()
         assertEquals(CrosshairConfig.Style.CROSS, c.style)
         assertEquals(100, c.opacity)
-        assertTrue(c.resolvedColor() ushr 24 in 1u..255u)
+        assertTrue((c.resolvedColor() ushr 24) in 1..255)
     }
 
     @Test
