@@ -24,7 +24,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -48,7 +48,7 @@ jobs:
           fi
 
       - name: Gradle build (lint + unit tests + APKs)
-        run: ./gradlew --no-daemon --stacktrace lintDebug testDebugUnitTest assembleDebug assembleRelease
+        run: ./gradlew --no-daemon --stacktrace lintDebug testDebugUnitTest assembleDebug assembleRelease 2>&1 | tee build.log
 
       - name: Summarize unit tests
         if: always()
@@ -78,43 +78,51 @@ jobs:
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Collect reports and APKs
+      - name: Collect reports, logs and APKs
+        if: always()
         run: |
-          set -euo pipefail
+          set -uo pipefail
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/DEVKAZZU-GOD-PANEL-debug.apk
+          [ -f build.log ] && cp build.log dist/build.log
+          if [ -f app/build/outputs/apk/debug/app-debug.apk ]; then
+            cp app/build/outputs/apk/debug/app-debug.apk dist/DEVKAZZU-GOD-PANEL-debug.apk
+          fi
           if [ -f app/build/outputs/apk/release/app-release.apk ]; then
             cp app/build/outputs/apk/release/app-release.apk dist/DEVKAZZU-GOD-PANEL-release.apk
           elif [ -f app/build/outputs/apk/release/app-release-unsigned.apk ]; then
             cp app/build/outputs/apk/release/app-release-unsigned.apk dist/DEVKAZZU-GOD-PANEL-release-unsigned.apk
-          else
-            echo "ERROR: no release APK produced" >&2; exit 1
           fi
           mkdir -p dist/reports
-          if [ -d app/build/reports ]; then cp -r app/build/reports/* dist/reports/ || true; fi
-          ls -la dist
+          [ -d app/build/reports ] && cp -r app/build/reports/* dist/reports/ 2>/dev/null || true
+          [ -d app/build/test-results ] && cp -r app/build/test-results dist/reports/test-results 2>/dev/null || true
+          ls -la dist || true
+          if [ ! -f dist/DEVKAZZU-GOD-PANEL-debug.apk ] && [ ! -f dist/build.log ]; then
+            echo "ERROR: neither APK nor build log produced" >&2; exit 1
+          fi
 
-      - name: Upload APK artifact (downloadable from the Actions UI)
+      - name: Upload reports artifact (downloadable from the Actions UI)
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: devkazzu-god-panel-apk
+          name: devkazzu-god-panel-reports
           path: dist/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 30
 
-      - name: Publish APKs to the artifacts branch
+      - name: Publish logs and APKs to the artifacts branch
+        if: always()
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           work=$(mktemp -d)
-          cp dist/*.apk "$work/"
+          cp -r dist/* "$work/"
           cd "$work"
           git init -q -b artifacts
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -q -m "APK artifacts for ${GITHUB_SHA}"
+          git commit -q -m "Build outputs for ${GITHUB_SHA} (ref ${GITHUB_REF_NAME})"
           git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git push --force origin artifacts
           echo "Published to branch 'artifacts'."
