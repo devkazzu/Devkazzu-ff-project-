@@ -272,10 +272,13 @@ object RefreshRateInfo {
                 .distinctBy { it.refreshRateHz to it.width to it.height }
                 .sortedWith(compareByDescending<Mode> { it.preferred }.thenByDescending { it.refreshRateHz })
         } else {
+            val size = android.graphics.Point()
+            @Suppress("DEPRECATION")
+            display.getRealSize(size)
             listOf(
                 Mode(
-                    width = display.realSize.x,
-                    height = display.realSize.y,
+                    width = size.x,
+                    height = size.y,
                     refreshRateHz = display.refreshRate,
                     preferred = true
                 )
