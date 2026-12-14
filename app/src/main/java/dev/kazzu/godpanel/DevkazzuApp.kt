@@ -12,13 +12,16 @@ import dev.kazzu.godpanel.core.ThemeManager
  */
 class DevkazzuApp : Application() {
 
-    lateinit var themeManager: ThemeManager
+    lateinit var container: AppContainer
         private set
+
+    val themeManager: ThemeManager get() = container.themeManager
 
     override fun onCreate() {
         super.onCreate()
         instance = this
-        themeManager = ThemeManager(this).also { it.applyAccent() }
+        container = AppContainer(this)
+        container.themeManager.applyAccent()
     }
 
     companion object {
@@ -28,5 +31,8 @@ class DevkazzuApp : Application() {
         @JvmStatic
         fun get(): DevkazzuApp =
             instance ?: error("DevkazzuApp has not been created yet")
+
+        @JvmStatic
+        fun container(): AppContainer = get().container
     }
 }
