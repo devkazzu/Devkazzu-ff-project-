@@ -31,24 +31,24 @@ class SettingsRepositoryTest {
         val reloaded = SettingsRepository(store)
         assertTrue(reloaded.onboardingDone)
         assertFalse(reloaded.hapticsEnabled)
-        assertEquals(1.15f, reloaded.panelScale, 1e-6)
-        assertEquals(0.5f, reloaded.fpsPosX, 1e-6)
+        assertEquals(1.15f, reloaded.panelScale, 1e-6f)
+        assertEquals(0.5f, reloaded.fpsPosX, 1e-6f)
     }
 
     @Test
     fun `panel scale is clamped to the supported range`() {
         settings.panelScale = 9f
-        assertEquals(1.25f, settings.panelScale, 1e-6)
+        assertEquals(1.25f, settings.panelScale, 1e-6f)
         settings.panelScale = 0.1f
-        assertEquals(0.85f, settings.panelScale, 1e-6)
+        assertEquals(0.85f, settings.panelScale, 1e-6f)
     }
 
     @Test
-    fun `position values are clamped to 0..1`() {
+    fun `position values are clamped to the valid range`() {
         settings.fpsPosX = 2f
-        assertEquals(1f, settings.fpsPosX, 1e-6)
+        assertEquals(1f, settings.fpsPosX, 1e-6f)
         settings.fpsPosY = -1f
-        assertEquals(0f, settings.fpsPosY, 1e-6)
+        assertEquals(0f, settings.fpsPosY, 1e-6f)
     }
 
     @Test
