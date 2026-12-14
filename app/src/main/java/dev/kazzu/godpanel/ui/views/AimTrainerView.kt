@@ -81,8 +81,8 @@ class AimTrainerView(context: Context) : View(context) {
     override fun onTouchEvent(event: MotionEvent): Boolean {
         if (event.actionMasked != MotionEvent.ACTION_DOWN) return true
         if (!engine.isRunning || width == 0 || height == 0) return true
-        val x = (event.x / width).coerceIn(0.0, 1.0)
-        val y = (event.y / height).coerceIn(0.0, 1.0)
+        val x = (event.x / width).coerceIn(0f, 1f).toDouble()
+        val y = (event.y / height).coerceIn(0f, 1f).toDouble()
         engine.tap(x, y, SystemClock.uptimeMillis())
         onFrame?.invoke()
         invalidate()

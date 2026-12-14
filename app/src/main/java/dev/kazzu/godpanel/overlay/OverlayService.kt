@@ -28,8 +28,8 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import dev.kazzu.godpanel.DevkazzuApp
-import dev.kazzu.godpanel.MainActivity
 import dev.kazzu.godpanel.R
+import dev.kazzu.godpanel.ui.MainActivity
 import dev.kazzu.godpanel.core.FpsMeter
 import dev.kazzu.godpanel.core.RefreshRateInfo
 import dev.kazzu.godpanel.core.ThemeManager
@@ -214,8 +214,8 @@ class OverlayService : android.app.Service() {
         ).apply {
             gravity = Gravity.TOP or Gravity.START
             val bubble = lastBubblePosition()
-            x = clampX(bubble.first, dp(280))
-            y = clampY(bubble.second + dp(64), dp(340))
+            x = clampX(bubble.x, dp(280))
+            y = clampY(bubble.y + dp(64), dp(340))
         }
 
         bindPanel(binding)

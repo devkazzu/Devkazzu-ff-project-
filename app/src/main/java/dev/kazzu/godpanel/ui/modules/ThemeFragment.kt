@@ -94,12 +94,15 @@ class ThemeFragment : Fragment(), Destination {
             // Selection ring
             val wrapper = FrameLayout(requireContext()).apply {
                 layoutParams = LinearLayout.LayoutParams(size + margin / 2, size + margin / 2)
-                setPadding(margin / 4, margin / 4, margin / 4, margin / 4)
                 background = if (accent == current) {
                     resources.getDrawable(R.drawable.bg_accent_selected, null)
                 } else null
-                addView(swatch)
-                gravity = Gravity.CENTER
+                addView(
+                    swatch,
+                    FrameLayout.LayoutParams(size, size).apply {
+                        gravity = Gravity.CENTER
+                    }
+                )
             }
             row.addView(wrapper)
         }

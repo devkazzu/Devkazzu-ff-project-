@@ -5,7 +5,6 @@ import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.FrameLayout
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import dev.kazzu.godpanel.DevkazzuApp
@@ -73,7 +72,7 @@ class OnboardingFragment : Fragment(), Destination {
         repeat(pages.size) {
             val dot = View(requireContext())
             val size = resources.getDimensionPixelSize(R.dimen.dot_size)
-            val params = FrameLayout.LayoutParams(size, size).apply {
+            val params = android.widget.LinearLayout.LayoutParams(size, size).apply {
                 marginStart = if (it == 0) 0 else size / 2
                 marginEnd = size / 2
                 gravity = Gravity.CENTER_VERTICAL
