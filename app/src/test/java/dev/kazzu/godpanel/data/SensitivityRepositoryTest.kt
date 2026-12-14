@@ -31,7 +31,8 @@ class SensitivityRepositoryTest {
     fun `save and reload round-trips every field`() {
         repo.save(sample())
         val loaded = repo.getAll().single()
-        assertEquals(sample(), loaded.copy(updatedAtMs = loaded.updatedAtMs))
+        // The stamp is assigned by save(); compare everything else exactly.
+        assertEquals(sample().copy(updatedAtMs = loaded.updatedAtMs), loaded)
         assertTrue(loaded.updatedAtMs > 0)
     }
 
