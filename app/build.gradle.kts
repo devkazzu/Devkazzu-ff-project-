@@ -1,3 +1,5 @@
+import java.io.File
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -22,7 +24,7 @@ android {
         // When absent, assembleRelease produces an unsigned APK instead of failing.
         create("release") {
             val keystorePath = System.getenv("DEVKAZZU_KEYSTORE")
-            if (!keystorePath.isNullOrBlank() && java.io.File(keystorePath).exists()) {
+            if (!keystorePath.isNullOrBlank() && File(keystorePath).exists()) {
                 storeFile = file(keystorePath)
                 storePassword = System.getenv("DEVKAZZU_KEYSTORE_PASSWORD")
                 keyAlias = System.getenv("DEVKAZZU_KEY_ALIAS")

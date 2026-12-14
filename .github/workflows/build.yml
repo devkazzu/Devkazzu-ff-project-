@@ -48,6 +48,7 @@ jobs:
           fi
 
       - name: Gradle build (lint + unit tests + APKs)
+        shell: bash
         run: ./gradlew --no-daemon --stacktrace lintDebug testDebugUnitTest assembleDebug assembleRelease 2>&1 | tee build.log
 
       - name: Summarize unit tests
