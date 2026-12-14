@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Hexagon shield outline -->
+    <path
+        android:pathData="M54,20 L82,36 L82,68 L54,84 L26,68 L26,36 Z"
+        android:strokeColor="#FFFF2740"
+        android:strokeWidth="5"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+
+    <!-- Inner hex glow -->
+    <path
+        android:pathData="M54,29 L74,41 L74,65 L54,77 L34,65 L34,41 Z"
+        android:strokeColor="#33FF2740"
+        android:strokeWidth="2"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+
+    <!-- Lightning bolt -->
+    <path
+        android:pathData="M59,32 L41,59 L51,59 L47,78 L67,49 L56,49 Z"
+        android:fillColor="#FFFF2740" />
+</vector>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand palette: premium black + neon red gaming aesthetic. -->
+    <color name="dk_red_primary">#FFFF2740</color>
+    <color name="dk_red_bright">#FFFF4B5E</color>
+    <color name="dk_red_deep">#FFB3001B</color>
+    <color name="dk_red_dim">#66FF2740</color>
+    <color name="dk_red_glow">#33FF2740</color>
+
+    <color name="dk_bg">#FF0A0A0C</color>
+    <color name="dk_surface">#FF121216</color>
+    <color name="dk_surface_high">#FF1A1A21</color>
+    <color name="dk_surface_glass">#CC16161C</color>
+    <color name="dk_stroke">#33FFFFFF</color>
+    <color name="dk_stroke_red">#59FF2740</color>
+
+    <color name="dk_text_primary">#FFF2F2F5</color>
+    <color name="dk_text_secondary">#FFA0A0AD</color>
+    <color name="dk_text_on_red">#FF0A0A0C</color>
+
+    <color name="dk_success">#FF3DDC84</color>
+    <color name="dk_warning">#FFFFB020</color>
+    <color name="dk_info">#FF4DA3FF</color>
+
+    <color name="dk_overlay_scrim">#B30A0A0C</color>
+    <color name="dk_crosshair">#FF00E676</color>
+
+    <color name="ic_launcher_background">#FF0A0A0C</color>
+</resources>

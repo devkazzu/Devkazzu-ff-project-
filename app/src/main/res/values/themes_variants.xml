@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Accent variants selected from the Theme Customization module. -->
+    <style name="Theme.DevkazzuGodPanel.Crimson" parent="Theme.DevkazzuGodPanel">
+        <item name="colorPrimary">#FFFF0033</item>
+        <item name="colorSecondary">#FFFF4059</item>
+        <item name="colorPrimaryContainer">#FF99001F</item>
+        <item name="colorSecondaryContainer">#FF99001F</item>
+    </style>
+
+    <style name="Theme.DevkazzuGodPanel.Green" parent="Theme.DevkazzuGodPanel">
+        <item name="colorPrimary">#FF00E676</item>
+        <item name="colorSecondary">#FF69F0AE</item>
+        <item name="colorPrimaryContainer">#FF008C46</item>
+        <item name="colorSecondaryContainer">#FF008C46</item>
+        <item name="colorOnPrimary">#FF04140A</item>
+        <item name="colorOnSecondary">#FF04140A</item>
+    </style>
+
+    <style name="Theme.DevkazzuGodPanel.Cyan" parent="Theme.DevkazzuGodPanel">
+        <item name="colorPrimary">#FF00E5FF</item>
+        <item name="colorSecondary">#FF84FFFF</item>
+        <item name="colorPrimaryContainer">#FF007C91</item>
+        <item name="colorSecondaryContainer">#FF007C91</item>
+        <item name="colorOnPrimary">#FF001417</item>
+        <item name="colorOnSecondary">#FF001417</item>
+    </style>
+
+    <style name="Theme.DevkazzuGodPanel.Violet" parent="Theme.DevkazzuGodPanel">
+        <item name="colorPrimary">#FFB14AFF</item>
+        <item name="colorSecondary">#FFD7A8FF</item>
+        <item name="colorPrimaryContainer">#FF6A00C4</item>
+        <item name="colorSecondaryContainer">#FF6A00C4</item>
+        <item name="colorOnPrimary">#FF160028</item>
+        <item name="colorOnSecondary">#FF160028</item>
+    </style>
+
+</resources>
