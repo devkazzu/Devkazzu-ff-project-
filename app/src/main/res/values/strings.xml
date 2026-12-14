@@ -3,4 +3,295 @@
     <string name="app_name">DEVKAZZU GOD PANEL</string>
     <string name="brand_name">DEVKAZZU</string>
     <string name="brand_tagline">Premium Gaming Utility Overlay</string>
+
+    <!-- Navigation -->
+    <string name="nav_back">Back</string>
+    <string name="nav_dashboard">Dashboard</string>
+
+    <!-- Dashboard -->
+    <string name="dash_overlay_card_title">Floating Overlay</string>
+    <string name="dash_overlay_running">Service active — bubble is on screen</string>
+    <string name="dash_overlay_stopped">Service is not running</string>
+    <string name="dash_overlay_permission_missing">Overlay permission not granted</string>
+    <string name="dash_overlay_action_start">Start overlay</string>
+    <string name="dash_overlay_action_stop">Stop overlay</string>
+    <string name="dash_overlay_action_grant">Grant permission</string>
+    <string name="dash_device_summary">Device summary</string>
+    <string name="dash_modules">Modules</string>
+
+    <string name="module_performance">Performance</string>
+    <string name="module_performance_desc">SoC, CPU, RAM, GPU &amp; battery telemetry</string>
+    <string name="module_sensitivity">Sensitivity Profiles</string>
+    <string name="module_sensitivity_desc">Save and compare game presets</string>
+    <string name="module_dpi">DPI Calculator</string>
+    <string name="module_dpi_desc">eDPI, cm/360 and screen density</string>
+    <string name="module_touch">Touch Response Test</string>
+    <string name="module_touch_desc">Measure input-to-display latency</string>
+    <string name="module_fps">FPS Information</string>
+    <string name="module_fps_desc">Live frame rate meter and stats</string>
+    <string name="module_refresh">Refresh Rate</string>
+    <string name="module_refresh_desc">Display modes and smoothness test</string>
+    <string name="module_aim">Aim Training</string>
+    <string name="module_aim_desc">Reflex targets, score and reaction</string>
+    <string name="module_crosshair">Crosshair Studio</string>
+    <string name="module_crosshair_desc">Custom overlay crosshair designer</string>
+    <string name="module_theme">Theme</string>
+    <string name="module_theme_desc">Accent, glass and motion style</string>
+    <string name="module_settings">Settings</string>
+    <string name="module_settings_desc">Overlay behaviour and preferences</string>
+    <string name="module_about">About</string>
+    <string name="module_about_desc">Version, credits and disclaimer</string>
+
+    <!-- Performance -->
+    <string name="perf_device">Device</string>
+    <string name="perf_cpu">Processor</string>
+    <string name="perf_ram">Memory</string>
+    <string name="perf_gpu">Graphics</string>
+    <string name="perf_battery">Battery</string>
+    <string name="perf_uptime">Uptime</string>
+    <string name="perf_cores">%1$d cores</string>
+    <string name="perf_freq_range">Min %1$.2f – Max %2$.2f GHz</string>
+    <string name="perf_freq_current">Current %1$.2f GHz</string>
+    <string name="perf_ram_line">%1$s used of %2$s</string>
+    <string name="perf_battery_line">%1$d%% · %2$.1f°C · %3$s</string>
+    <string name="perf_uptime_line">%1$dh %2$dm %3$ds</string>
+    <string name="perf_refresh">Refresh</string>
+    <string name="perf_unknown">Unavailable</string>
+    <string name="perf_soc">SoC</string>
+    <string name="perf_board">Board</string>
+    <string name="perf_abi">ABI</string>
+    <string name="perf_android">Android</string>
+    <string name="perf_patch">Security patch</string>
+    <string name="perf_gpu_line">%1$s · %2$s</string>
+
+    <!-- Sensitivity -->
+    <string name="sens_title">Sensitivity Profiles</string>
+    <string name="sens_add">Add profile</string>
+    <string name="sens_edit">Edit profile</string>
+    <string name="sens_delete">Delete</string>
+    <string name="sens_save">Save</string>
+    <string name="sens_cancel">Cancel</string>
+    <string name="sens_empty">No profiles yet. Create your first preset.</string>
+    <string name="sens_field_name">Profile name</string>
+    <string name="sens_field_game">Game</string>
+    <string name="sens_field_dpi">Mouse DPI</string>
+    <string name="sens_field_sens">In-game sensitivity</string>
+    <string name="sens_field_yaw">Yaw (degrees per count)</string>
+    <string name="sens_field_ads">ADS sensitivity multiplier</string>
+    <string name="sens_field_notes">Notes</string>
+    <string name="sens_derived">eDPI %1$.1f · cm/360 %2$.2f cm</string>
+    <string name="sens_copy">Copy as JSON</string>
+    <string name="sens_copied">Profile copied to clipboard</string>
+    <string name="sens_delete_confirm">Delete profile \"%1$s\"?</string>
+    <string name="sens_name_required">Enter a profile name</string>
+    <string name="sens_default_yaw_hint">0.022 for CS-style titles</string>
+
+    <!-- DPI calculator -->
+    <string name="dpi_title">DPI Calculator</string>
+    <string name="dpi_tab_mouse">Mouse</string>
+    <string name="dpi_tab_screen">Screen</string>
+    <string name="dpi_input_dpi">Mouse DPI</string>
+    <string name="dpi_input_sens">Sensitivity</string>
+    <string name="dpi_input_yaw">Yaw per count</string>
+    <string name="dpi_output_edpi">Effective DPI</string>
+    <string name="dpi_output_cm360">cm per 360°</string>
+    <string name="dpi_output_deg_cm">Degrees per cm</string>
+    <string name="dpi_target_cm">Target cm/360</string>
+    <string name="dpi_result_sens">Sensitivity for target</string>
+    <string name="dpi_quick_presets">Quick DPI</string>
+    <string name="dpi_screen_res">Resolution (px)</string>
+    <string name="dpi_screen_diag">Diagonal (inches)</string>
+    <string name="dpi_screen_dp">Width in dp</string>
+    <string name="dpi_output_phys">Physical DPI</string>
+    <string name="dpi_output_density">Density bucket</string>
+    <string name="dpi_output_px_dp">dp → px</string>
+    <string name="dpi_invalid">Enter valid numbers</string>
+
+    <!-- Touch test -->
+    <string name="touch_title">Touch Response Test</string>
+    <string name="touch_area_hint">Tap anywhere in this area</string>
+    <string name="touch_last">Last</string>
+    <string name="touch_average">Average</string>
+    <string name="touch_min">Min</string>
+    <string name="touch_max">Max</string>
+    <string name="touch_p95">P95</string>
+    <string name="touch_samples">Samples</string>
+    <string name="touch_reset">Reset</string>
+    <string name="touch_hint">Latency = time from finger contact to the next rendered frame. Values include one vsync of quantisation — exactly what your finger feels.</string>
+    <string name="touch_ms_value">%1$.1f ms</string>
+    <string name="touch_none">—</string>
+
+    <!-- FPS -->
+    <string name="fps_title">FPS Information</string>
+    <string name="fps_current">Current FPS</string>
+    <string name="fps_average">Average</string>
+    <string name="fps_min">Min</string>
+    <string name="fps_max">Max</string>
+    <string name="fps_frame_time">Frame time</string>
+    <string name="fps_p95">Frame P95</string>
+    <string name="fps_start">Start meter</string>
+    <string name="fps_stop">Stop meter</string>
+    <string name="fps_running">Meter running</string>
+    <string name="fps_stopped">Meter stopped</string>
+    <string name="fps_hint">The meter follows Choreographer vsync callbacks of this screen.</string>
+
+    <!-- Refresh rate -->
+    <string name="refresh_title">Refresh Rate</string>
+    <string name="refresh_current">Current refresh rate</string>
+    <string name="refresh_modes">Supported modes</string>
+    <string name="refresh_mode_line">%1$d × %2$d at %3$.0f Hz</string>
+    <string name="refresh_preferred">Active</string>
+    <string name="refresh_display">Display</string>
+    <string name="refresh_density">Density</string>
+    <string name="refresh_size">Size</string>
+    <string name="refresh_test">Smoothness test</string>
+    <string name="refresh_test_stop">Stop test</string>
+    <string name="refresh_test_hint">A ball moves horizontally — on a high-refresh panel the motion stays fluid.</string>
+    <string name="refresh_hz_value">%1$.0f Hz</string>
+
+    <!-- Aim trainer -->
+    <string name="aim_title">Aim Training</string>
+    <string name="aim_start">Start session</string>
+    <string name="aim_stop">Finish</string>
+    <string name="aim_score">Score</string>
+    <string name="aim_accuracy">Accuracy</string>
+    <string name="aim_reaction">Avg reaction</string>
+    <string name="aim_streak">Streak</string>
+    <string name="aim_time">Time</string>
+    <string name="aim_best">Best score: %1$d</string>
+    <string name="aim_length">Session length</string>
+    <string name="aim_target_size">Target size</string>
+    <string name="aim_result_title">Session result</string>
+    <string name="aim_result_line">Score %1$d · %2$d hits · %3$.0f%% accuracy</string>
+    <string name="aim_result_reaction">Average reaction %1$.0f ms · best %2$.0f ms</string>
+    <string name="aim_play_again">Play again</string>
+    <string name="aim_seconds">%1$ds</string>
+    <string name="aim_size_small">Small</string>
+    <string name="aim_size_medium">Medium</string>
+    <string name="aim_size_large">Large</string>
+
+    <!-- Crosshair -->
+    <string name="crosshair_title">Crosshair Studio</string>
+    <string name="crosshair_style">Style</string>
+    <string name="crosshair_length">Arm length</string>
+    <string name="crosshair_gap">Gap</string>
+    <string name="crosshair_thickness">Thickness</string>
+    <string name="crosshair_opacity">Opacity</string>
+    <string name="crosshair_offset_x">Offset X</string>
+    <string name="crosshair_offset_y">Offset Y</string>
+    <string name="crosshair_dot">Centre dot</string>
+    <string name="crosshair_outline">Outline</string>
+    <string name="crosshair_color">Colour</string>
+    <string name="crosshair_presets">Presets</string>
+    <string name="crosshair_save">Save crosshair</string>
+    <string name="crosshair_saved">Crosshair saved</string>
+    <string name="crosshair_show_overlay">Show in overlay</string>
+    <string name="crosshair_hide_overlay">Hide overlay</string>
+    <string name="crosshair_preview">Preview</string>
+    <string name="crosshair_style_cross">Cross</string>
+    <string name="crosshair_style_circle">Circle</string>
+    <string name="crosshair_style_dot">Dot</string>
+    <string name="crosshair_style_t">T-shape</string>
+    <string name="crosshair_overlay_started">Crosshair overlay is live</string>
+    <string name="crosshair_overlay_blocked">Grant overlay permission first</string>
+
+    <!-- Theme -->
+    <string name="theme_title">Theme Customization</string>
+    <string name="theme_accent">Accent colour</string>
+    <string name="theme_glass">Glass intensity</string>
+    <string name="theme_glass_hint">Controls how translucent panels appear</string>
+    <string name="theme_animations">Animations</string>
+    <string name="theme_panel_scale">Panel scale</string>
+    <string name="theme_preview">Live preview</string>
+    <string name="theme_applied">Theme applied</string>
+    <string name="theme_glass_low">Subtle</string>
+    <string name="theme_glass_high">Deep</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_overlay">Overlay</string>
+    <string name="settings_permission">Overlay permission</string>
+    <string name="settings_permission_granted">Granted</string>
+    <string name="settings_permission_missing">Not granted</string>
+    <string name="settings_permission_open">Open permission screen</string>
+    <string name="settings_notification">Persistent notification</string>
+    <string name="settings_notification_desc">Show the foreground service notification</string>
+    <string name="settings_haptics">Haptic feedback</string>
+    <string name="settings_haptics_desc">Vibrate on panel and trainer interactions</string>
+    <string name="settings_animations">Animations</string>
+    <string name="settings_animations_desc">Panel and screen motion effects</string>
+    <string name="settings_dock">Dock bubble to the left</string>
+    <string name="settings_dock_desc">Otherwise the bubble docks to the right edge</string>
+    <string name="settings_autofps">Show FPS chip on start</string>
+    <string name="settings_autofps_desc">Bring up the FPS overlay with the service</string>
+    <string name="settings_scale">Panel scale</string>
+    <string name="settings_data">Data</string>
+    <string name="settings_reset_onboarding">Replay onboarding</string>
+    <string name="settings_reset_all">Reset all preferences</string>
+    <string name="settings_reset_confirm">Reset every stored preference to defaults?</string>
+    <string name="settings_reset_done">Preferences reset</string>
+    <string name="settings_about">App version %1$s (%2$d)</string>
+
+    <!-- Permission screen -->
+    <string name="permission_title">Overlay Permission</string>
+    <string name="permission_headline">Draw over other apps</string>
+    <string name="permission_body">DEVKAZZU GOD PANEL needs the display-over-other-apps permission so the floating bubble, panel, FPS meter and crosshair can appear above your games and other apps.</string>
+    <string name="permission_status_granted">Permission granted — the overlay can start.</string>
+    <string name="permission_status_missing">Permission is missing.</string>
+    <string name="permission_open_settings">Open system settings</string>
+    <string name="permission_continue">Continue to dashboard</string>
+    <string name="permission_start_now">Start overlay now</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_start">Get started</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_page1_title">Welcome to DEVKAZZU</string>
+    <string name="onboarding_page1_body">A premium gaming utility overlay built for Android — fast, focused and completely standalone.</string>
+    <string name="onboarding_page2_title">Twelve real modules</string>
+    <string name="onboarding_page2_body">Performance telemetry, sensitivity profiles, DPI math, touch latency, FPS and refresh tools, aim training and a crosshair studio.</string>
+    <string name="onboarding_page3_title">Enable the overlay</string>
+    <string name="onboarding_page3_body">Grant display-over-other-apps access to unlock the floating panel that follows you between apps.</string>
+
+    <!-- Overlay panel -->
+    <string name="overlay_panel_title">GOD PANEL</string>
+    <string name="overlay_minimize">Minimize</string>
+    <string name="overlay_close">Close overlay</string>
+    <string name="overlay_toggle_fps">FPS</string>
+    <string name="overlay_toggle_crosshair">Crosshair</string>
+    <string name="overlay_toggle_refresh">Hz</string>
+    <string name="overlay_open_app">Open app</string>
+    <string name="overlay_drag_hint">Drag the bubble to move · tap to open</string>
+    <string name="overlay_fps_value">%1$d FPS</string>
+    <string name="overlay_refresh_value">%1$.0f Hz</string>
+    <string name="overlay_notification_title">DEVKAZZU overlay active</string>
+    <string name="overlay_notification_text">Tap to open the floating panel</string>
+    <string name="overlay_action_open">Open</string>
+    <string name="overlay_action_stop">Stop</string>
+    <string name="overlay_channel_name">Overlay service</string>
+    <string name="overlay_channel_desc">Persistent notification while the floating overlay is running</string>
+    <string name="overlay_permission_revoked">Overlay permission was revoked — stopping service</string>
+
+    <!-- About -->
+    <string name="about_title">About DEVKAZZU</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_build">Build %1$d</string>
+    <string name="about_tagline">Premium gaming utility overlay for Android.</string>
+    <string name="about_disclaimer_title">Fair play statement</string>
+    <string name="about_disclaimer_body">DEVKAZZU GOD PANEL is an independent utility suite. It does not modify, read or interact with any game process, memory or network traffic. All modules work standalone on data your device already exposes.</string>
+    <string name="about_credits">Designed and engineered by DEVKAZZU.</string>
+    <string name="about_open_repo">Open GitHub repository</string>
+    <string name="about_features">Modules</string>
+    <string name="about_modules_list">• Gaming performance telemetry (CPU / RAM / GPU / battery)\n• Sensitivity profile library with eDPI and cm/360\n• DPI calculator (mouse + screen density)\n• Touch response latency test\n• Live FPS meter with frame-time statistics\n• Refresh rate inspector and smoothness test\n• Aim training mini tool with scoring\n• Crosshair studio with floating overlay\n• Theme customization (accent, glass, motion)\n• App settings and about screen</string>
+
+    <!-- Common -->
+    <string name="common_on">On</string>
+    <string name="common_off">Off</string>
+    <string name="common_apply">Apply</string>
+    <string name="common_close">Close</string>
+    <string name="common_error">Something went wrong</string>
+    <string name="common_copy">Copy</string>
+    <string name="common_refresh">Refresh</string>
+    <string name="fps_none_placeholder">FPS —</string>
+    <string name="refresh_none_placeholder">Hz —</string>
 </resources>

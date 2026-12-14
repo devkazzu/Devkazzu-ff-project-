@@ -67,6 +67,33 @@ class SettingsRepository(private val store: KeyValueStore) {
         get() = store.getFloat(KEY_PANEL_SCALE, 1f).coerceIn(0.85f, 1.25f)
         set(value) = store.putFloat(KEY_PANEL_SCALE, value.coerceIn(0.85f, 1.25f))
 
+    /** Best aim-training score of the current device. */
+    var aimBestScore: Int
+        get() = store.getInt(KEY_AIM_BEST, 0)
+        set(value) = store.putInt(KEY_AIM_BEST, value)
+
+    /** Floating bubble position (normalised 0..1 of screen width/height). */
+    var bubblePosX: Float
+        get() = store.getFloat(KEY_BUBBLE_X, -1f)
+        set(value) = store.putFloat(KEY_BUBBLE_X, value.coerceIn(0f, 1f))
+
+    var bubblePosY: Float
+        get() = store.getFloat(KEY_BUBBLE_Y, -1f)
+        set(value) = store.putFloat(KEY_BUBBLE_Y, value.coerceIn(0f, 1f))
+
+    /** Overlay widget visibility flags (persisted across service restarts). */
+    var fpsOverlayVisible: Boolean
+        get() = store.getBoolean(KEY_FPS_VISIBLE, false)
+        set(value) = store.putBoolean(KEY_FPS_VISIBLE, value)
+
+    var hzOverlayVisible: Boolean
+        get() = store.getBoolean(KEY_HZ_VISIBLE, false)
+        set(value) = store.putBoolean(KEY_HZ_VISIBLE, value)
+
+    var crosshairOverlayVisible: Boolean
+        get() = store.getBoolean(KEY_CH_VISIBLE, false)
+        set(value) = store.putBoolean(KEY_CH_VISIBLE, value)
+
     /** Wipe every stored preference (Settings → reset). */
     fun resetAll() {
         store.remove(KEY_ONBOARDING)
@@ -81,6 +108,12 @@ class SettingsRepository(private val store: KeyValueStore) {
         store.remove(KEY_CH_Y)
         store.remove(KEY_TOUCH_RAW)
         store.remove(KEY_PANEL_SCALE)
+        store.remove(KEY_AIM_BEST)
+        store.remove(KEY_BUBBLE_X)
+        store.remove(KEY_BUBBLE_Y)
+        store.remove(KEY_FPS_VISIBLE)
+        store.remove(KEY_HZ_VISIBLE)
+        store.remove(KEY_CH_VISIBLE)
     }
 
     companion object {
@@ -96,5 +129,11 @@ class SettingsRepository(private val store: KeyValueStore) {
         private const val KEY_CH_Y = "crosshair_offset_y"
         private const val KEY_TOUCH_RAW = "touch_test_show_raw"
         private const val KEY_PANEL_SCALE = "panel_scale"
+        private const val KEY_AIM_BEST = "aim_best_score"
+        private const val KEY_BUBBLE_X = "bubble_pos_x"
+        private const val KEY_BUBBLE_Y = "bubble_pos_y"
+        private const val KEY_FPS_VISIBLE = "fps_overlay_visible"
+        private const val KEY_HZ_VISIBLE = "hz_overlay_visible"
+        private const val KEY_CH_VISIBLE = "crosshair_overlay_visible"
     }
 }

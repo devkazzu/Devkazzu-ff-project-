@@ -11,7 +11,7 @@ import kotlin.random.Random
  */
 class AimTrainerEngine(
     private val random: Random = Random.Default,
-    private val config: Config = Config()
+    val config: Config = Config()
 ) {
 
     data class Config(
@@ -164,4 +164,11 @@ class AimTrainerEngine(
         val started = sessionStartedAtMs ?: return 0
         return (config.sessionDurationMs - (nowMs - started)).coerceAtLeast(0)
     }
+
+    /** Rolling average reaction time of the current session (ms). */
+    fun reactionAverageMs(): Double =
+        if (reactionSamples.isEmpty()) 0.0 else reactionSamples.average()
+
+    /** Best (fastest) reaction time of the current session (ms). */
+    fun reactionBestMs(): Double = reactionSamples.minOrNull() ?: 0.0
 }

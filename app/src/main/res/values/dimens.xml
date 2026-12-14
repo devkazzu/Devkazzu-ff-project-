@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="dot_size">10dp</dimen>
+    <dimen name="card_radius">18dp</dimen>
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="overlay_bubble_size">56dp</dimen>
+    <dimen name="overlay_chip_height">34dp</dimen>
+</resources>
