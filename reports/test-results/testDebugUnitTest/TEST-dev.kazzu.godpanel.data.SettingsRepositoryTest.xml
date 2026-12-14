@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.kazzu.godpanel.data.SettingsRepositoryTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-14T14:31:52" hostname="runnervm5g69j" time="0.007">
+  <properties/>
+  <testcase name="defaults match the documented behaviour" classname="dev.kazzu.godpanel.data.SettingsRepositoryTest" time="0.006"/>
+  <testcase name="values persist through a fresh repository instance" classname="dev.kazzu.godpanel.data.SettingsRepositoryTest" time="0.001"/>
+  <testcase name="reset all restores defaults" classname="dev.kazzu.godpanel.data.SettingsRepositoryTest" time="0.0"/>
+  <testcase name="panel scale is clamped to the supported range" classname="dev.kazzu.godpanel.data.SettingsRepositoryTest" time="0.0"/>
+  <testcase name="position values are clamped to the valid range" classname="dev.kazzu.godpanel.data.SettingsRepositoryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

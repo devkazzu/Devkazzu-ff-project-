@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.kazzu.godpanel.core.CrosshairConfigTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-14T14:31:52" hostname="runnervm5g69j" time="0.052">
+  <properties/>
+  <testcase name="constructor rejects out of range opacity" classname="dev.kazzu.godpanel.core.CrosshairConfigTest" time="0.005"/>
+  <testcase name="opacity multiplies the alpha channel" classname="dev.kazzu.godpanel.core.CrosshairConfigTest" time="0.0"/>
+  <testcase name="presets construct without throwing" classname="dev.kazzu.godpanel.core.CrosshairConfigTest" time="0.041"/>
+  <testcase name="constructor rejects negative thickness" classname="dev.kazzu.godpanel.core.CrosshairConfigTest" time="0.001"/>
+  <testcase name="clamped normalises style-independent rounding" classname="dev.kazzu.godpanel.core.CrosshairConfigTest" time="0.001"/>
+  <testcase name="clamped is an identity for a config built at the boundaries" classname="dev.kazzu.godpanel.core.CrosshairConfigTest" time="0.0"/>
+  <testcase name="default config is valid" classname="dev.kazzu.godpanel.core.CrosshairConfigTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

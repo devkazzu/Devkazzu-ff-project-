@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.kazzu.godpanel.core.DpiCalculatorTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-14T14:31:52" hostname="runnervm5g69j" time="0.016">
+  <properties/>
+  <testcase name="round sensitivity truncates to three decimals" classname="dev.kazzu.godpanel.core.DpiCalculatorTest" time="0.002"/>
+  <testcase name="percent change rounds to one decimal" classname="dev.kazzu.godpanel.core.DpiCalculatorTest" time="0.002"/>
+  <testcase name="density dpi from px and dp" classname="dev.kazzu.godpanel.core.DpiCalculatorTest" time="0.0"/>
+  <testcase name="nearest standard dpi picks the closest step" classname="dev.kazzu.godpanel.core.DpiCalculatorTest" time="0.007"/>
+  <testcase name="cm per 360 matches the cs model" classname="dev.kazzu.godpanel.core.DpiCalculatorTest" time="0.0"/>
+  <testcase name="invalid dpi is rejected" classname="dev.kazzu.godpanel.core.DpiCalculatorTest" time="0.0"/>
+  <testcase name="higher sensitivity reduces travel distance" classname="dev.kazzu.godpanel.core.DpiCalculatorTest" time="0.0"/>
+  <testcase name="sensitivity from cm per 360 inverts cm per 360" classname="dev.kazzu.godpanel.core.DpiCalculatorTest" time="0.0"/>
+  <testcase name="edpi multiplies dpi by sensitivity" classname="dev.kazzu.godpanel.core.DpiCalculatorTest" time="0.0"/>
+  <testcase name="physical dpi uses the diagonal" classname="dev.kazzu.godpanel.core.DpiCalculatorTest" time="0.0"/>
+  <testcase name="degrees for distance is linear" classname="dev.kazzu.godpanel.core.DpiCalculatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

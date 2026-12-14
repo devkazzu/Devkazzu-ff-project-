@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.kazzu.godpanel.core.StatsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-14T14:31:52" hostname="runnervm5g69j" time="0.01">
+  <properties/>
+  <testcase name="capacity evicts the oldest sample" classname="dev.kazzu.godpanel.core.StatsTest" time="0.003"/>
+  <testcase name="min and max track extremes" classname="dev.kazzu.godpanel.core.StatsTest" time="0.001"/>
+  <testcase name="negative and nan samples are ignored" classname="dev.kazzu.godpanel.core.StatsTest" time="0.001"/>
+  <testcase name="percentile p95 picks the near-maximum" classname="dev.kazzu.godpanel.core.StatsTest" time="0.001"/>
+  <testcase name="clear empties the window" classname="dev.kazzu.godpanel.core.StatsTest" time="0.0"/>
+  <testcase name="aim session result derives accuracy and hits per second" classname="dev.kazzu.godpanel.core.StatsTest" time="0.0"/>
+  <testcase name="average of retained samples" classname="dev.kazzu.godpanel.core.StatsTest" time="0.0"/>
+  <testcase name="fps conversions" classname="dev.kazzu.godpanel.core.StatsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

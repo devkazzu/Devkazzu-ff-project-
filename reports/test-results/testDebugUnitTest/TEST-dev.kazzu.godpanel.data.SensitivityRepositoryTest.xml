@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.kazzu.godpanel.data.SensitivityRepositoryTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-14T14:31:52" hostname="runnervm5g69j" time="0.036">
+  <properties/>
+  <testcase name="save and reload round-trips every field" classname="dev.kazzu.godpanel.data.SensitivityRepositoryTest" time="0.013"/>
+  <testcase name="empty store returns no profiles" classname="dev.kazzu.godpanel.data.SensitivityRepositoryTest" time="0.001"/>
+  <testcase name="multiple profiles are kept sorted by insertion" classname="dev.kazzu.godpanel.data.SensitivityRepositoryTest" time="0.009"/>
+  <testcase name="clear wipes everything" classname="dev.kazzu.godpanel.data.SensitivityRepositoryTest" time="0.0"/>
+  <testcase name="saving the same id updates in place" classname="dev.kazzu.godpanel.data.SensitivityRepositoryTest" time="0.001"/>
+  <testcase name="corrupted json degrades to an empty list instead of crashing" classname="dev.kazzu.godpanel.data.SensitivityRepositoryTest" time="0.001"/>
+  <testcase name="delete removes only the requested id" classname="dev.kazzu.godpanel.data.SensitivityRepositoryTest" time="0.006"/>
+  <testcase name="derived metrics use the dpi calculator" classname="dev.kazzu.godpanel.data.SensitivityRepositoryTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

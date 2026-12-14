@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="dev.kazzu.godpanel.core.AimTrainerEngineTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-14T14:31:51" hostname="runnervm5g69j" time="0.047">
+  <properties/>
+  <testcase name="finish aggregates accuracy and reaction times" classname="dev.kazzu.godpanel.core.AimTrainerEngineTest" time="0.038"/>
+  <testcase name="streak bonus increases the score of consecutive hits" classname="dev.kazzu.godpanel.core.AimTrainerEngineTest" time="0.0"/>
+  <testcase name="session ends after the configured duration" classname="dev.kazzu.godpanel.core.AimTrainerEngineTest" time="0.0"/>
+  <testcase name="expired target registers a miss on tick" classname="dev.kazzu.godpanel.core.AimTrainerEngineTest" time="0.001"/>
+  <testcase name="taps are ignored when the session is idle" classname="dev.kazzu.godpanel.core.AimTrainerEngineTest" time="0.0"/>
+  <testcase name="tapping far away counts as a miss and resets the streak" classname="dev.kazzu.godpanel.core.AimTrainerEngineTest" time="0.0"/>
+  <testcase name="start spawns a target and marks the session running" classname="dev.kazzu.godpanel.core.AimTrainerEngineTest" time="0.003"/>
+  <testcase name="tapping the target centre counts as a hit and respawns" classname="dev.kazzu.godpanel.core.AimTrainerEngineTest" time="0.0"/>
+  <testcase name="targets always spawn fully inside the field" classname="dev.kazzu.godpanel.core.AimTrainerEngineTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

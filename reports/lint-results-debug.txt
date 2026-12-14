@@ -1,0 +1,525 @@
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/build.gradle.kts:15: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk = 35
+        ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application runs on a version of Android that is more recent than
+   your targetSdkVersion specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdkVersion
+   is less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/overlay/OverlayService.kt:194: Warning: Avoid passing null as the view root (needed to resolve layout parameters on the inflated layout's root element) [InflateParams]
+            .inflate(R.layout.view_overlay_bubble, null, false)
+                                                   ~~~~
+
+   Explanation for issues of type "InflateParams":
+   When inflating a layout, avoid passing in null as the parent view, since
+   otherwise any layout parameters on the root of the inflated layout will be
+   ignored.
+
+   https://www.bignerdranch.com/blog/understanding-androids-layoutinflater-inflate/
+
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/build.gradle.kts:79: Warning: A newer version of androidx.core:core-ktx than 1.13.1 is available: 1.19.1 [GradleDependency]
+    implementation("androidx.core:core-ktx:1.13.1")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/build.gradle.kts:80: Warning: A newer version of androidx.appcompat:appcompat than 1.7.0 is available: 1.8.0 [GradleDependency]
+    implementation("androidx.appcompat:appcompat:1.7.0")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/build.gradle.kts:81: Warning: A newer version of com.google.android.material:material than 1.12.0 is available: 1.14.0 [GradleDependency]
+    implementation("com.google.android.material:material:1.12.0")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/build.gradle.kts:82: Warning: A newer version of androidx.constraintlayout:constraintlayout than 2.2.0 is available: 2.2.2 [GradleDependency]
+    implementation("androidx.constraintlayout:constraintlayout:2.2.0")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/build.gradle.kts:83: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/build.gradle.kts:84: Warning: A newer version of androidx.activity:activity-ktx than 1.9.3 is available: 1.13.0 [GradleDependency]
+    implementation("androidx.activity:activity-ktx:1.9.3")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/build.gradle.kts:85: Warning: A newer version of androidx.fragment:fragment-ktx than 1.8.5 is available: 1.9.1 [GradleDependency]
+    implementation("androidx.fragment:fragment-ktx:1.8.5")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/build.gradle.kts:86: Warning: A newer version of androidx.recyclerview:recyclerview than 1.3.2 is available: 1.4.0 [GradleDependency]
+    implementation("androidx.recyclerview:recyclerview:1.3.2")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/build.gradle.kts:87: Warning: A newer version of androidx.core:core-splashscreen than 1.0.1 is available: 1.2.0 [GradleDependency]
+    implementation("androidx.core:core-splashscreen:1.0.1")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/build.gradle.kts:93: Warning: A newer version of androidx.test.ext:junit than 1.2.1 is available: 1.3.0 [GradleDependency]
+    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/build.gradle.kts:94: Warning: A newer version of androidx.test.espresso:espresso-core than 3.6.1 is available: 3.7.0 [GradleDependency]
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
+                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/ThemeFragment.kt:98: Warning: Use ResourcesCompat.getDrawable() [UseCompatLoadingForDrawables from androidx.appcompat]
+                    resources.getDrawable(R.drawable.bg_accent_selected, null)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/ThemeFragment.kt:98: Warning: Use ResourcesCompat.getDrawable() [UseCompatLoadingForDrawables from androidx.appcompat]
+                    resources.getDrawable(R.drawable.bg_accent_selected, null)
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseCompatLoadingForDrawables":
+   Use Compat loading of drawables
+
+   Vendor: Android Open Source Project
+   Identifier: androidx.appcompat
+   Feedback: https://issuetracker.google.com/issues/new?component=460343
+
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:52: Warning: Formatting %d followed by words ("cores"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="perf_cores">%1$d cores</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:165: Warning: Formatting %d followed by words ("hits"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="aim_result_line">Score %1$d · %2$d hits · %3$.0f%% accuracy</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "PluralsCandidate":
+   This lint check looks for potential errors in internationalization where
+   you have translated a message which involves a quantity and it looks like
+   other parts of the string may need grammatical changes.
+
+   For example, rather than something like this:
+     <string name="try_again">Try again in %d seconds.</string>
+   you should be using a plural:
+      <plurals name="try_again">
+           <item quantity="one">Try again in %d second</item>
+           <item quantity="other">Try again in %d seconds</item>
+       </plurals>
+   This will ensure that in other languages the right set of translations are
+   provided for the different quantity classes.
+
+   (This check depends on some heuristics, so it may not accurately determine
+   whether a string really should be a quantity. You can use tools:ignore to
+   filter out false positives.
+
+   https://developer.android.com/guide/topics/resources/string-resource.html#Plurals
+
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/views/FrameSparklineView.kt:69: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+        val path = Path()
+                   ~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/views/FrameSparklineView.kt:70: Warning: Avoid object allocations during draw/layout operations (preallocate and reuse instead) [DrawAllocation]
+        val fill = Path()
+                   ~~~~~~
+
+   Explanation for issues of type "DrawAllocation":
+   You should avoid allocating objects during a drawing or layout operation.
+   These are called frequently, so a smooth UI can be interrupted by garbage
+   collection pauses caused by the object allocations.
+
+   The way this is generally handled is to allocate the needed objects up
+   front and to reuse them for each drawing operation.
+
+   Some methods allocate memory on your behalf (such as Bitmap.create), and
+   these should be handled in the same way.
+
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/SensitivityFragment.kt:191: Warning: It will always be more efficient to use more specific change events if you can. Rely on notifyDataSetChanged as a last resort. [NotifyDataSetChanged]
+            notifyDataSetChanged()
+            ~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "NotifyDataSetChanged":
+   The RecyclerView adapter's onNotifyDataSetChanged method does not specify
+   what about the data set has changed, forcing any observers to assume that
+   all existing items and structure may no longer be valid. `LayoutManager`s
+   will be forced to fully rebind and relayout all visible views.
+
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/core/DeviceStats.kt:262: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+        val modes = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/overlay/OverlayService.kt:456: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/overlay/OverlayService.kt:675: Warning: Unnecessary; SDK_INT is always >= 26 [ObsoleteSdkInt]
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/mipmap-anydpi-v26: Warning: This folder configuration (v26) is unnecessary; minSdkVersion is 26. Merge all the resources in this folder into mipmap-anydpi. [ObsoleteSdkInt]
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
+
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/dialog_profile_edit.xml:44: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+        <LinearLayout
+         ~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/dialog_profile_edit.xml:81: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+        <LinearLayout
+         ~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_aim_trainer.xml:12: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+    <LinearLayout
+     ~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_dpi.xml:110: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+                    <LinearLayout
+                     ~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_dpi.xml:204: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+                    <LinearLayout
+                     ~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_fps.xml:50: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+            <LinearLayout style="@style/Inner.Card" android:orientation="horizontal">
+             ~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_fps.xml:126: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+            <LinearLayout style="@style/Inner.Card" android:orientation="horizontal">
+             ~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_touch_test.xml:19: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+    <LinearLayout
+     ~~~~~~~~~~~~
+
+   Explanation for issues of type "DisableBaselineAlignment":
+   When a LinearLayout is used to distribute the space proportionally between
+   nested layouts, the baseline alignment property should be turned off to
+   make the layout computation faster.
+
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/activity_main.xml:6: Warning: Possible overdraw: Root element paints background @color/dk_bg with a theme that also paints a background (inferred theme is @style/Theme.DevkazzuGodPanel) [Overdraw]
+    android:background="@color/dk_bg"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/activity_permission.xml:6: Warning: Possible overdraw: Root element paints background @color/dk_bg with a theme that also paints a background (inferred theme is @style/Theme.DevkazzuGodPanel) [Overdraw]
+    android:background="@color/dk_bg">
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_onboarding.xml:6: Warning: Possible overdraw: Root element paints background @color/dk_bg with a theme that also paints a background (inferred theme is @style/Theme.DevkazzuGodPanel) [Overdraw]
+    android:background="@color/dk_bg"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Overdraw":
+   If you set a background drawable on a root view, then you should use a
+   custom theme where the theme background is null. Otherwise, the theme
+   background will be painted first, only to have your custom background
+   completely cover it; this is called "overdraw".
+
+   NOTE: This detector relies on figuring out which layouts are associated
+   with which activities based on scanning the Java code, and it's currently
+   doing that using an inexact pattern matching algorithm. Therefore, it can
+   incorrectly conclude which activity the layout is associated with and then
+   wrongly complain that a background-theme is hidden.
+
+   If you want your custom background on multiple pages, then you should
+   consider making a custom theme with your custom background and just using
+   that theme instead of a root element background.
+
+   Of course it's possible that your custom drawable is translucent and you
+   want it to be mixed with the background. However, you will get better
+   performance if you pre-mix the background with your drawable and use that
+   resulting image or color as a custom theme background instead.
+
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/colors.xml:25: Warning: The resource R.color.dk_overlay_scrim appears to be unused [UnusedResources]
+    <color name="dk_overlay_scrim">#B30A0A0C</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/colors.xml:26: Warning: The resource R.color.dk_crosshair appears to be unused [UnusedResources]
+    <color name="dk_crosshair">#FF00E676</color>
+           ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/dimens.xml:4: Warning: The resource R.dimen.card_radius appears to be unused [UnusedResources]
+    <dimen name="card_radius">18dp</dimen>
+           ~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/dimens.xml:5: Warning: The resource R.dimen.screen_padding appears to be unused [UnusedResources]
+    <dimen name="screen_padding">16dp</dimen>
+           ~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/dimens.xml:6: Warning: The resource R.dimen.overlay_bubble_size appears to be unused [UnusedResources]
+    <dimen name="overlay_bubble_size">56dp</dimen>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/dimens.xml:7: Warning: The resource R.dimen.overlay_chip_height appears to be unused [UnusedResources]
+    <dimen name="overlay_chip_height">34dp</dimen>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:5: Warning: The resource R.string.brand_tagline appears to be unused [UnusedResources]
+    <string name="brand_tagline">Premium Gaming Utility Overlay</string>
+            ~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:8: Warning: The resource R.string.nav_back appears to be unused [UnusedResources]
+    <string name="nav_back">Back</string>
+            ~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:19: Warning: The resource R.string.dash_device_summary appears to be unused [UnusedResources]
+    <string name="dash_device_summary">Device summary</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:68: Warning: The resource R.string.sens_title appears to be unused [UnusedResources]
+    <string name="sens_title">Sensitivity Profiles</string>
+            ~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:90: Warning: The resource R.string.dpi_title appears to be unused [UnusedResources]
+    <string name="dpi_title">DPI Calculator</string>
+            ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:101: Warning: The resource R.string.dpi_quick_presets appears to be unused [UnusedResources]
+    <string name="dpi_quick_presets">Quick DPI</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:111: Warning: The resource R.string.touch_title appears to be unused [UnusedResources]
+    <string name="touch_title">Touch Response Test</string>
+            ~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:118: Warning: The resource R.string.touch_samples appears to be unused [UnusedResources]
+    <string name="touch_samples">Samples</string>
+            ~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:125: Warning: The resource R.string.fps_title appears to be unused [UnusedResources]
+    <string name="fps_title">FPS Information</string>
+            ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:126: Warning: The resource R.string.fps_current appears to be unused [UnusedResources]
+    <string name="fps_current">Current FPS</string>
+            ~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:139: Warning: The resource R.string.refresh_title appears to be unused [UnusedResources]
+    <string name="refresh_title">Refresh Rate</string>
+            ~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:146: Warning: The resource R.string.refresh_size appears to be unused [UnusedResources]
+    <string name="refresh_size">Size</string>
+            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:153: Warning: The resource R.string.aim_title appears to be unused [UnusedResources]
+    <string name="aim_title">Aim Training</string>
+            ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:159: Warning: The resource R.string.aim_streak appears to be unused [UnusedResources]
+    <string name="aim_streak">Streak</string>
+            ~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:174: Warning: The resource R.string.crosshair_title appears to be unused [UnusedResources]
+    <string name="crosshair_title">Crosshair Studio</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:207: Warning: The resource R.string.theme_glass_low appears to be unused [UnusedResources]
+    <string name="theme_glass_low">Subtle</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:208: Warning: The resource R.string.theme_glass_high appears to be unused [UnusedResources]
+    <string name="theme_glass_high">Deep</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:218: Warning: The resource R.string.settings_notification_desc appears to be unused [UnusedResources]
+    <string name="settings_notification_desc">Show the foreground service notification</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:220: Warning: The resource R.string.settings_haptics_desc appears to be unused [UnusedResources]
+    <string name="settings_haptics_desc">Vibrate on panel and trainer interactions</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:222: Warning: The resource R.string.settings_animations_desc appears to be unused [UnusedResources]
+    <string name="settings_animations_desc">Panel and screen motion effects</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:224: Warning: The resource R.string.settings_dock_desc appears to be unused [UnusedResources]
+    <string name="settings_dock_desc">Otherwise the bubble docks to the right edge</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:226: Warning: The resource R.string.settings_autofps_desc appears to be unused [UnusedResources]
+    <string name="settings_autofps_desc">Bring up the FPS overlay with the service</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:227: Warning: The resource R.string.settings_scale appears to be unused [UnusedResources]
+    <string name="settings_scale">Panel scale</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:273: Warning: The resource R.string.overlay_permission_revoked appears to be unused [UnusedResources]
+    <string name="overlay_permission_revoked">Overlay permission was revoked — stopping service</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:276: Warning: The resource R.string.about_title appears to be unused [UnusedResources]
+    <string name="about_title">About DEVKAZZU</string>
+            ~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:288: Warning: The resource R.string.common_on appears to be unused [UnusedResources]
+    <string name="common_on">On</string>
+            ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:289: Warning: The resource R.string.common_off appears to be unused [UnusedResources]
+    <string name="common_off">Off</string>
+            ~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:292: Warning: The resource R.string.common_error appears to be unused [UnusedResources]
+    <string name="common_error">Something went wrong</string>
+            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:293: Warning: The resource R.string.common_copy appears to be unused [UnusedResources]
+    <string name="common_copy">Copy</string>
+            ~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/strings.xml:294: Warning: The resource R.string.common_refresh appears to be unused [UnusedResources]
+    <string name="common_refresh">Refresh</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/values/themes.xml:69: Warning: The resource R.style.TextAppearance_Devkazzu_Subtitle appears to be unused [UnusedResources]
+    <style name="TextAppearance.Devkazzu.Subtitle" parent="TextAppearance.Material3.BodyMedium">
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/view_overlay_panel.xml:149: Warning: Avoid using sizes smaller than 11sp: 10sp [SmallSp]
+        android:textSize="10sp" />
+        ~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SmallSp":
+   Avoid using sizes smaller than 11sp.
+
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/overlay/OverlayService.kt:545: Warning: onTouch lambda should call View#performClick when a click is detected [ClickableViewAccessibility]
+        view.setOnTouchListener { v, event ->
+                                ^
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/overlay/OverlayService.kt:635: Warning: onTouch lambda should call View#performClick when a click is detected [ClickableViewAccessibility]
+        handle.setOnTouchListener { v, event ->
+                                  ^
+
+   Explanation for issues of type "ClickableViewAccessibility":
+   If a View that overrides onTouchEvent or uses an OnTouchListener does not
+   also implement performClick and call it when clicks are detected, the View
+   may not handle accessibility actions properly. Logic handling the click
+   actions should ideally be placed in View#performClick as some accessibility
+   services invoke performClick when a click action should occur.
+
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/AboutFragment.kt:29: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        binding.versionText.text = getString(
+                                   ^
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/AboutFragment.kt:29: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        binding.versionText.text = getString(
+                                   ^
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/AimTrainerFragment.kt:97: Warning: Number formatting does not take into account locale settings. Consider using String.format instead. [SetTextI18n]
+        b.hudScore.text = engine.score.toString()
+                          ~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/DpiFragment.kt:39: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        b.inputDpi.setText("800")
+                            ~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/DpiFragment.kt:41: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        b.inputYaw.setText("0.022")
+                            ~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/DpiFragment.kt:42: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        b.inputTargetCm.setText("30")
+                                 ~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/DpiFragment.kt:43: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        b.inputResW.setText("1080")
+                             ~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/DpiFragment.kt:44: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        b.inputResH.setText("2400")
+                             ~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/DpiFragment.kt:46: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        b.inputWidthDp.setText("412")
+                                ~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/FpsFragment.kt:34: Warning: Number formatting does not take into account locale settings. Consider using String.format instead. [SetTextI18n]
+        b.fpsValue.text = averageFps.toString()
+                          ~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/FpsFragment.kt:35: Warning: Number formatting does not take into account locale settings. Consider using String.format instead. [SetTextI18n]
+        b.valueAvg.text = averageFps.toString()
+                          ~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/PerformanceFragment.kt:84: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        b.textCpu.text = getString(R.string.perf_cores, cpu.coreCount) + "\n" +
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/PerformanceFragment.kt:84: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        b.textCpu.text = getString(R.string.perf_cores, cpu.coreCount) + "\n" +
+                         ^
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/PerformanceFragment.kt:84: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        b.textCpu.text = getString(R.string.perf_cores, cpu.coreCount) + "\n" +
+                         ^
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/PerformanceFragment.kt:84: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        b.textCpu.text = getString(R.string.perf_cores, cpu.coreCount) + "\n" +
+                         ^
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/PerformanceFragment.kt:112: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        b.textBattery.text = getString(
+                             ^
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/PerformanceFragment.kt:112: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        b.textBattery.text = getString(
+                             ^
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/PerformanceFragment.kt:112: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        b.textBattery.text = getString(
+                             ^
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/PerformanceFragment.kt:112: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        b.textBattery.text = getString(
+                             ^
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/java/dev/kazzu/godpanel/ui/modules/RefreshRateFragment.kt:83: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            row.text = getString(R.string.refresh_mode_line, mode.width, mode.height, mode.refreshRateHz) +
+                       ^
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_aim_trainer.xml:28: Warning: Hardcoded string "0", should use @string resource [HardcodedText]
+                android:text="0"
+                ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_aim_trainer.xml:51: Warning: Hardcoded string "—", should use @string resource [HardcodedText]
+                android:text="—"
+                ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_aim_trainer.xml:74: Warning: Hardcoded string "—", should use @string resource [HardcodedText]
+                android:text="—"
+                ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_aim_trainer.xml:97: Warning: Hardcoded string "30s", should use @string resource [HardcodedText]
+                android:text="30s"
+                ~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_aim_trainer.xml:148: Warning: Hardcoded string "15s", should use @string resource [HardcodedText]
+                android:text="15s"
+                ~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_aim_trainer.xml:159: Warning: Hardcoded string "30s", should use @string resource [HardcodedText]
+                android:text="30s"
+                ~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_aim_trainer.xml:170: Warning: Hardcoded string "60s", should use @string resource [HardcodedText]
+                android:text="60s"
+                ~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_dpi.xml:66: Warning: Hardcoded string "400", should use @string resource [HardcodedText]
+                            android:text="400" />
+                            ~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_dpi.xml:73: Warning: Hardcoded string "800", should use @string resource [HardcodedText]
+                            android:text="800" />
+                            ~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_dpi.xml:80: Warning: Hardcoded string "1600", should use @string resource [HardcodedText]
+                            android:text="1600" />
+                            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_dpi.xml:87: Warning: Hardcoded string "3200", should use @string resource [HardcodedText]
+                            android:text="3200" />
+                            ~~~~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_dpi.xml:215: Warning: Hardcoded string "W", should use @string resource [HardcodedText]
+                            android:hint="W">
+                            ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_dpi.xml:230: Warning: Hardcoded string "H", should use @string resource [HardcodedText]
+                            android:hint="H">
+                            ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_fps.xml:26: Warning: Hardcoded string "—", should use @string resource [HardcodedText]
+                    android:text="—"
+                    ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_fps.xml:63: Warning: Hardcoded string "—", should use @string resource [HardcodedText]
+                        android:text="—"
+                        ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_fps.xml:86: Warning: Hardcoded string "—", should use @string resource [HardcodedText]
+                        android:text="—"
+                        ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_fps.xml:109: Warning: Hardcoded string "—", should use @string resource [HardcodedText]
+                        android:text="—"
+                        ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_fps.xml:138: Warning: Hardcoded string "—", should use @string resource [HardcodedText]
+                        android:text="—"
+                        ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_fps.xml:160: Warning: Hardcoded string "—", should use @string resource [HardcodedText]
+                        android:text="—"
+                        ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_refresh_rate.xml:26: Warning: Hardcoded string "—", should use @string resource [HardcodedText]
+                    android:text="—"
+                    ~~~~~~~~~~~~~~~~
+/home/runner/work/Devkazzu-ff-project-/Devkazzu-ff-project-/app/src/main/res/layout/fragment_refresh_rate.xml:61: Warning: Hardcoded string "—", should use @string resource [HardcodedText]
+                    android:text="—" />
+                    ~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+0 errors, 116 warnings
